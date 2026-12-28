@@ -1,0 +1,6 @@
+{
+  "name": "Royal Concept Interiors",
+  "description": "Residential, commercial, and turnkey interior design studio offering bespoke spaces, modular kitchens, and direct owner consultation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

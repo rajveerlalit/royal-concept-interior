@@ -1,11 +1,34 @@
-<div align="center">
+# Royal Concept Interiors
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A responsive interior design & turnkey studio website featuring portfolio filtering, service details, direct owner contact buttons (Call, WhatsApp, Email, Copy, Google Business Profile), and a validated consultation brief builder.
 
-  <h1>Built with AI Studio</h2>
+## 1. Update Owner Contact Details
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Open `src/config/business.ts` and replace the placeholder phone, WhatsApp number, email, and hours with the owner's verified details from the Google Business Profile:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- `phoneDisplay` — Formatted display number (e.g. `+91 98XXX XXXXX`)
+- `phoneRaw` — Dialable number for `tel:` links
+- `whatsappNumber` — Digits only with country code (e.g. `9198XXXXXXXX`)
+- `email` — Owner email for `mailto:` inquiries
+- `googleProfileUrl` — Pre-configured to `https://share.google/ugdy5gYs6cl7hB3OL`
 
-</div>
+## 2. Publish on GitHub Pages
+
+1. Push this repository to GitHub on the `main` branch.
+2. In your repository, go to **Settings → Pages → Build and deployment**.
+3. Under **Source**, choose **GitHub Actions**.
+
+The included `.github/workflows/deploy-pages.yml` automatically builds pure static HTML, CSS, and JS into `dist/` (with relative asset paths) and publishes it online on every push to `main`.
+
+## 3. Local Preview
+
+```bash
+npm install
+npm run dev
+```
+
+To build the static HTML/CSS/JS bundle manually:
+
+```bash
+npm run build
+```
