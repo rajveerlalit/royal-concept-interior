@@ -24,13 +24,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Stage pure HTML/CSS/JS site
+        run: |
+          mkdir -p _site/src
+          cp index.html styles.css script.js .nojekyll _site/
+          cp -r src/assets _site/src/assets
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static site root
+      - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: './_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

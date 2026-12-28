@@ -26,6 +26,14 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          const classicScript = path.resolve(__dirname, 'script.js');
+          if (fs.existsSync(distDir) && fs.existsSync(classicScript)) {
+            fs.copyFileSync(classicScript, path.resolve(distDir, 'script.js'));
+          }
+          const noJekyll = path.resolve(__dirname, '.nojekyll');
+          if (fs.existsSync(distDir) && fs.existsSync(noJekyll)) {
+            fs.copyFileSync(noJekyll, path.resolve(distDir, '.nojekyll'));
+          }
         },
       },
     ],

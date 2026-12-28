@@ -3,7 +3,7 @@
  * Verified Google Business Profile details (kgmid=/g/11p35zq68x)
  */
 
-export const BUSINESS = {
+const BUSINESS = {
   name: 'Royal Concept Interiors',
   phoneDisplay: '+91 96503 04302',
   phoneRaw: '+919650304302',
@@ -12,7 +12,7 @@ export const BUSINESS = {
   googleProfileUrl: 'https://share.google/ugdy5gYs6cl7hB3OL',
 };
 
-export const PROJECTS = [
+const PROJECTS = [
   {
     id: 'travertine-kitchen',
     title: 'Travertine Monolith Kitchen',
@@ -94,26 +94,26 @@ const STORAGE_KEY = 'rci_noida_inquiry_v2';
 
 /* ---------- Pure Helpers (exported for Node unit tests) ---------- */
 
-export function sanitizeDigits(raw) {
+function sanitizeDigits(raw) {
   return String(raw || '').replace(/\D/g, '');
 }
 
-export function buildWhatsAppUrl(phoneDigits, message) {
+function buildWhatsAppUrl(phoneDigits, message) {
   const clean = sanitizeDigits(phoneDigits);
   return `https://wa.me/${clean}?text=${encodeURIComponent(String(message || '').trim())}`;
 }
 
-export function buildSmsUrl(phoneRaw, message) {
+function buildSmsUrl(phoneRaw, message) {
   const clean = String(phoneRaw || '').replace(/[^\d+]/g, '');
   return `sms:${clean}?body=${encodeURIComponent(String(message || '').trim())}`;
 }
 
-export function filterProjects(projects, category) {
+function filterProjects(projects, category) {
   if (!category || category === 'All') return projects;
   return projects.filter((item) => item.category === category);
 }
 
-export function validateInquiry(data) {
+function validateInquiry(data) {
   const errors = {};
   const name = String(data.name || '').trim();
   const phoneDigits = sanitizeDigits(data.phone);
@@ -127,7 +127,7 @@ export function validateInquiry(data) {
   return errors;
 }
 
-export function formatInquiryBrief(data) {
+function formatInquiryBrief(data) {
   const lines = [
     `Hello ${BUSINESS.name},`,
     '',
@@ -486,4 +486,17 @@ function initApp() {
 
 if (typeof document !== 'undefined') {
   initApp();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    BUSINESS,
+    PROJECTS,
+    sanitizeDigits,
+    buildWhatsAppUrl,
+    buildSmsUrl,
+    filterProjects,
+    validateInquiry,
+    formatInquiryBrief,
+  };
 }
