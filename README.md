@@ -1,34 +1,20 @@
-# Royal Concept Interiors
+# Royal Concept Interiors — Pure HTML, CSS & JS Website
 
-A responsive interior design & turnkey studio website featuring portfolio filtering, service details, direct owner contact buttons (Call, WhatsApp, Email, Copy, Google Business Profile), and a validated consultation brief builder.
+A zero-framework website built strictly with **HTML (`index.html`), CSS (`styles.css`), and vanilla JavaScript (`script.js`)**.
 
-## 1. Update Owner Contact Details
+## Verified Business Details (from Google Business Profile)
 
-Open `src/config/business.ts` and replace the placeholder phone, WhatsApp number, email, and hours with the owner's verified details from the Google Business Profile:
+- **Name:** Royal Concept Interiors (`रॉयल कॉन्सेप्ट इंटीरियर्स`)
+- **Phone / WhatsApp:** `+91 96503 04302`
+- **Address:** Shop No 36, Main Market, Block A, Jalpura, Noida, Uttar Pradesh 201304, India
+- **Plus Code:** `GCPG+27 Noida, Uttar Pradesh, India`
+- **Hours:** Open · Closes 8:00 PM (Monday listed 10:00 AM – 8:00 PM)
+- **Rating:** 5.0 / 5.0 stars on Google
+- **Google Profile:** https://share.google/ugdy5gYs6cl7hB3OL
 
-- `phoneDisplay` — Formatted display number (e.g. `+91 98XXX XXXXX`)
-- `phoneRaw` — Dialable number for `tel:` links
-- `whatsappNumber` — Digits only with country code (e.g. `9198XXXXXXXX`)
-- `email` — Owner email for `mailto:` inquiries
-- `googleProfileUrl` — Pre-configured to `https://share.google/ugdy5gYs6cl7hB3OL`
+## Publish Directly on GitHub Pages (No Build Required)
 
-## 2. Publish on GitHub Pages
-
-1. Push this repository to GitHub on the `main` branch.
-2. In your repository, go to **Settings → Pages → Build and deployment**.
-3. Under **Source**, choose **GitHub Actions**.
-
-The included `.github/workflows/deploy-pages.yml` automatically builds pure static HTML, CSS, and JS into `dist/` (with relative asset paths) and publishes it online on every push to `main`.
-
-## 3. Local Preview
-
-```bash
-npm install
-npm run dev
-```
-
-To build the static HTML/CSS/JS bundle manually:
-
-```bash
-npm run build
-```
+1. Upload `index.html`, `styles.css`, `script.js`, and the `src/assets/images/` folder to your GitHub repository.
+2. Go to **Settings → Pages → Build and deployment**.
+3. Under **Source**, choose **Deploy from a branch** → select `main` and `/ (root)` → click **Save**.
+4. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
